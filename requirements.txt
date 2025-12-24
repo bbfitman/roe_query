@@ -1,3 +1,12 @@
+# 核心依赖
 Flask==3.0.0
 pandas>=2.1.1
 akshare
+
+# 辅助依赖（用于数据处理和显示）
+numpy>=1.26.0
+matplotlib>=3.7.5
+
+# 数据库（SQLite是Python标准库的一部分，无需单独安装）
+# sqlite3 - 已包含在Python标准库中，无需安装
+
