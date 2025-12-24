@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>股票ROE查询</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        h3 {
+            color: #333;
+            margin-top: 30px;
+        }
+        form {
+            margin-top: 20px;
+        }
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error-message {
+            margin-top: 20px;
+            color: red;
+            text-align: center;
+        }
+        /* 最近查询历史样式 */
+        .recent-queries {
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+    <h1>股票ROE查询</h1>
+    <form method="POST">
+        <div class="input-container">
+            <input type="text" name="query" placeholder="请输入股票代码或名称" required>
+            <button type="submit">查询</button>
+        </div>
+        <div style="margin-top: 10px;">
+            <input type="checkbox" name="force_update" id="force_update">
+            <label for="force_update">强制更新数据</label>
+        </div>
+    </form>
+    {% if error %}
+    <div class="error-message">{{ error }}</div>
+    {% endif %}
+    
+    <!-- 最近查询历史 -->
+    {% if recent_queries %}
+    <div class="recent-queries">
+        <h3>最近查询</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>股票名称</th>
+                    <th>股票代码</th>
+                    <th>查询时间</th>
+                    <th>ROE TTM</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for query in recent_queries %}
+                <tr>
+                    <td>{{ query[1] }}</td>
+                    <td>{{ query[0] }}</td>
+                    <td>{{ query[2] }}</td>
+                    <td>{{ query[3] }}%</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</body>
+</html>

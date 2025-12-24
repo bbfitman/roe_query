@@ -1,0 +1,27 @@
+# Python虚拟环境
+.venv/
+.env/
+venv/
+
+# 数据库文件
+*.db
+
+# CSV文件
+*.csv
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.temp
+
+# IDE配置
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 操作系统文件
+.DS_Store
+Thumbs.db

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ stock_name }} ({{ stock_code }}) ROE分析</title>
+    <!-- 使用更可靠的Chart.js CDN链接 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <style>
+        .chart-container {
+            width: 80%;
+            margin: 20px auto;
+        }
+        .chart-error {
+            text-align: center;
+            color: red;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ stock_name }} ({{ stock_code }}) ROE分析</h1>
+    
+    <!-- ROE TTM趋势图 -->
+    <div class="chart-container">
+        <canvas id="roeChart"></canvas>
+    </div>
+
+    <!-- ROE数据表格 -->
+    <table border="1">
+        <tr>
+            <th>日期</th>
+            <th>净资产收益率(%)</th>
+            <th>同比变化(%)</th>
+        </tr>
+        {% for item in roe_data %}
+        <tr>
+            <td>{{ item['日期'] }}</td>
+            <td>{{ item['净资产收益率(%)'] }}</td>
+            <td>{{ item['同比变化(%)'] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <script>
+        // 绘制ROE TTM柱状图
+        const ctx = document.getElementById('roeChart').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'bar',  // 将'line'改为'bar'
+            data: {
+                labels: {{ ttm_dates|tojson }},
+                datasets: [{
+                    label: 'ROE TTM(%)',
+                    data: {{ roe_ttm_values|tojson }},
+                    backgroundColor: 'rgba(75, 192, 192, 0.6)',  // 新增背景色
+                    borderColor: 'rgb(75, 192, 192)',
+                    borderWidth: 1  // 新增边框宽度
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
